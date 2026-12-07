@@ -1,0 +1,6 @@
+from pymongo import AsyncMongoClient
+from config import MONGO
+client=AsyncMongoClient(MONGO)
+channels=client.auto_buttons.channels
+sessions=client.auto_buttons.sessions
+albums=client.auto_buttons.albums
