@@ -91,8 +91,21 @@ async def input_message(m,bot:Bot):
 async def post(m,bot:Bot):
     log.info("Channel post received: chat=%s message=%s", m.chat.id, m.message_id)
     if not any((m.text,m.photo,m.video,m.document,m.animation)): return
-    d=await channels.find_one({'_id':m.chat.id,'enabled':True})
-    if not d or not d['buttons']: return
+        d = await channels.find_one({'_id': m.chat.id})
+
+    if not d:
+        log.warning("Channel not registered: %s", m.chat.id)
+        return
+
+    if not d.get('enabled'):
+        log.warning("Auto buttons disabled: %s", m.chat.id)
+        return
+
+    if not d.get('buttons'):
+        log.warning("No buttons configured: %s", m.chat.id)
+        return
+
+    log.info("Applying buttons to channel: %s", m.chat.id)
     if m.media_group_id:
         from pymongo.errors import DuplicateKeyError
         from datetime import datetime,timezone
