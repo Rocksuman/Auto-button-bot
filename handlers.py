@@ -89,6 +89,7 @@ async def input_message(m,bot:Bot):
     await sessions.delete_one({'_id':u}); await panel(m,await channels.find_one({'_id':c}))
 @router.channel_post()
 async def post(m,bot:Bot):
+    log.info("Channel post received: chat=%s message=%s", m.chat.id, m.message_id)
     if not any((m.text,m.photo,m.video,m.document,m.animation)): return
     d=await channels.find_one({'_id':m.chat.id,'enabled':True})
     if not d or not d['buttons']: return
