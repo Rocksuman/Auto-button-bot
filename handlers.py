@@ -1015,8 +1015,7 @@ async def post(m, bot: Bot):
     d = await channels.find_one({
         "_id": m.chat.id
     })
-
-        if not d:
+    if not d:
         return
 
     d = dict(d)
