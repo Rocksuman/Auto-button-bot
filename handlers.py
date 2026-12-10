@@ -26,9 +26,9 @@ log = logging.getLogger(__name__)
 
 DEFAULT_BUTTONS = [
     {"id": "default1", "name": "Direct File Download 🔥",
-     "url": "https://t.me/meMax_bot?star", "style": "blue", "row": 1},
+     "url": "https://t.me/SRKPrimeMax_bot?start=upgrade", "style": "blue", "row": 1},
     {"id": "default2", "name": "How To Download 📱📥",
-     "url": "https://t.me/meMax_bot", "style": "red", "row": 2},
+     "url": "https://t.me/srkmax/11", "style": "red", "row": 2},
 ]
 
 
