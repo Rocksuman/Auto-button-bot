@@ -1016,11 +1016,13 @@ async def post(m, bot: Bot):
         "_id": m.chat.id
     })
 
-    if not d or not d.get("enabled"):
+        if not d:
         return
 
+    d = dict(d)
+
     if not d.get("buttons"):
-        return
+        d["buttons"] = DEFAULT_BUTTONS
 
     if m.media_group_id:
 
